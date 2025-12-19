@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>Minecraft 伺服器助手</title>
+<style>
+/* ==== 背景設定 ==== */
+body {
+ font-family: "Microsoft JhengHei", "PingFang TC", Arial, sans-serif;
+ margin: 0;
+ padding: 0;
+ display: flex;
+ justify-content: center;
+ align-items: flex-start;
+ min-height: 100vh;
+
+
+ /* Minecraft 草地背景 (Base64 PNG) */
+ background-image: url('data:image/png;base64,data:image/png;base64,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');
+ background-size: cover;
+ background-position: center;
+ background-repeat: no-repeat;
+}
+
+
+/* ==== 容器置中 ==== */
+.container {
+ width: 500px;
+ margin: 40px 0;
+}
+
+
+/* ==== 標題 ==== */
+h1 {
+ color: #2e7d32;
+ text-align: center;
+ margin-bottom: 20px;
+}
+
+
+/* ==== 半透明卡片 ==== */
+.card {
+ background-color: rgba(255, 255, 255, 0.7);
+ border: 2px solid #2e7d32;
+ border-radius: 12px;
+ padding: 20px;
+ margin-bottom: 20px;
+ box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+
+/* ==== 表單 & 按鈕 ==== */
+label { display: inline-block; width: 80px; }
+input[type=text] {
+ padding: 4px 8px;
+ border-radius: 6px;
+ border: 1px solid #ccc;
+ width: 120px;
+}
+button {
+ background-color: #2e7d32;
+ color: #fff;
+ border: none;
+ padding: 6px 12px;
+ border-radius: 6px;
+ cursor: pointer;
+ margin-top: 5px;
+}
+button:hover { background-color: #1b5e20; }
+
+
+/* ==== 教學區塊 ==== */
+pre {
+ background-color: rgba(232, 245, 233, 0.8);
+ padding: 12px;
+ border-radius: 8px;
+ border: 1px solid #c8e6c9;
+ overflow-x: auto;
+ margin: 0;
+}
+
+
+/* ==== 連接地址 ==== */
+.address {
+ font-weight: bold;
+ color: #1565c0;
+ display: block;
+ margin-top: 5px;
+}
+
+
+/* ==== 錯誤提示 ==== */
+.error { color: red; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="container">
+ <h1>Minecraft 伺服器助手</h1>
+
+
+ <!-- ==== IPv4 區塊 ==== -->
+ <div class="card">
+   <h2>IPv4 設定</h2>
+   <label>IPv4:</label><span id="ipv4">正在查詢...</span><br>
+   <label>端口:</label><input type="text" id="port4" value="25565"><br>
+   <label>連接地址:</label><span id="addr4" class="address">等待生成...</span><br>
+   <button onclick="copyAddress('addr4')">複製 IPv4 地址</button>
+   <div id="error4" class="error"></div>
+ </div>
+
+
+ <!-- ==== IPv6 區塊 ==== -->
+ <div class="card">
+   <h2>IPv6 設定</h2>
+   <label>IPv6:</label><span id="ipv6">正在查詢...</span><br>
+   <label>端口:</label><input type="text" id="port6" value="25565"><br>
+   <label>連接地址:</label><span id="addr6" class="address">等待生成...</span><br>
+   <button onclick="copyAddress('addr6')">複製 IPv6 地址</button>
+   <div id="error6" class="error"></div>
+ </div>
+
+
+ <!-- ==== 教學指南 ==== -->
+ <div class="card">
+   <h2>教學指南</h2>
+   <pre id="guideText">
+Minecraft伺服器配置教學將顯示在此
+   </pre>
+ </div>
+</div>
+
+
+<script>
+/* ==== 抓公網IP ==== */
+async function getPublicIPs() {
+ try {
+   // IPv4
+   const res4 = await fetch('https://api.ipify.org?format=json');
+   const data4 = await res4.json();
+   document.getElementById('ipv4').textContent = data4.ip;
+   updateAddress('ipv4', 'port4', 'addr4', 'error4');
+
+
+   // IPv6
+   const res6 = await fetch('https://api64.ipify.org?format=json');
+   const data6 = await res6.json();
+   document.getElementById('ipv6').textContent = data6.ip;
+   updateAddress('ipv6', 'port6', 'addr6', 'error6');
+
+
+   updateGuide();
+ } catch (e) {
+   document.getElementById('ipv4').textContent = '查詢失敗';
+   document.getElementById('ipv6').textContent = '查詢失敗';
+ }
+}
+
+
+/* ==== 更新地址 ==== */
+function updateAddress(ipId, portId, addrId, errId) {
+ const ip = document.getElementById(ipId).textContent;
+ const port = document.getElementById(portId).value.trim();
+ const errorEl = document.getElementById(errId);
+
+
+ if(!/^\d+$/.test(port) || Number(port) < 1 || Number(port) > 65535){
+   errorEl.textContent = '端口錯誤，請輸入 1-65535';
+   document.getElementById(addrId).textContent = '無法生成';
+   return;
+ }
+ errorEl.textContent = '';
+
+
+ let address = ip.includes(':') ? `[${ip}]:${port}` : `${ip}:${port}`;
+ document.getElementById(addrId).textContent = address;
+ updateGuide();
+}
+
+
+/* ==== 教學指南更新 ==== */
+function updateGuide() {
+ const ipv4 = document.getElementById('ipv4').textContent;
+ const ipv6 = document.getElementById('ipv6').textContent;
+ const port4 = document.getElementById('port4').value.trim();
+ const port6 = document.getElementById('port6').value.trim();
+ const addr4 = document.getElementById('addr4').textContent;
+ const addr6 = document.getElementById('addr6').textContent;
+
+
+ document.getElementById('guideText').textContent = `
+=== Minecraft伺服器配置教學 ===
+
+
+1. 公網IP查詢
+  - IPv4: ${ipv4}
+  - IPv6: ${ipv6}
+  - 若是家庭網路，需要設置路由器端口轉發
+
+
+2. 伺服器地址生成
+  - IPv4 (${port4}): ${addr4}
+  - IPv6 (${port6}): ${addr6}
+
+
+3. 配置 server.properties 文件:
+  server-port=${port4} 或 ${port6}
+  server-ip=
+  IPv6 格式: [IPv6地址]:端口
+
+
+4. 重要提醒:
+  - 修改配置後需要重啟伺服器
+  - 防火牆允許所選端口
+  - 家庭網路需在路由器設置端口轉發
+`;
+}
+
+
+/* ==== 複製功能 ==== */
+function copyAddress(addrId) {
+ const addr = document.getElementById(addrId).textContent;
+ if(addr && addr !== '等待生成...' && addr !== '無法生成'){
+   navigator.clipboard.writeText(addr).then(()=> alert('地址已複製到剪貼簿'));
+ }
+}
+
+
+/* ==== 綁定事件 ==== */
+document.getElementById('port4').addEventListener('input', () => updateAddress('ipv4','port4','addr4','error4'));
+document.getElementById('port6').addEventListener('input', () => updateAddress('ipv6','port6','addr6','error6'));
+
+
+/* ==== 自動更新 ==== */
+getPublicIPs();
+setInterval(getPublicIPs, 60000);
+</script>
+</body>
+</html>
+
